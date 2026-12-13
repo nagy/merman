@@ -16,6 +16,30 @@ Keeping this boundary separate lets `merman` feature-gate ELK-specific code and 
 
 Source-backed Eclipse ELK layered work lives in `merman-elk-layered`, an EPL-2.0 crate that keeps translated algorithm code behind an explicit license boundary. Phase implementations are not re-exported: diagnostics use `SourcePhaseDiagnostics`, preserving the same guarded execution boundary as production layout. There is no compatibility fallback under the same API.
 
+## Alternate JSON engine (`elk-json`)
+
+The optional `elk-json` feature adds a second engine over [`elk-layout`](https://crates.io/crates/elk-layout), a
+pure-Rust port of Eclipse ELK whose crates declare `EPL-2.0 OR GPL-3.0-or-later`. A GPL-3.0 or
+AGPL-3.0 consumer that cannot take the EPL arm can select the GPL arm there (GPL-3.0 section 13)
+and call `layout_json`, `layout_json_with_work_control`,
+`layout_json_with_operation_seed`, or `layout_json_with_operation_seed_and_work_control`.
+`graph_to_json` and `json_to_layout_result` expose the ELK JSON document that `elkjs` reads.
+
+The feature is off by default. The source-backed engine remains the one that renderers link, and
+it keeps its per-phase work charging, phase diagnostics, and iterative hierarchy handling. The
+JSON engine validates the graph first (finite non-negative sizes, unique ids, present parents, no
+parent cycles), charges `8 x (nodes + edges)` once before a single `elk_layout` call, and rejects
+container nesting deeper than `MAX_HIERARCHY_DEPTH` (64), because the port walks a hierarchy
+recursively. That call has no interruption hook, so a `max_layout_work_units` ceiling calibrated
+on the default engine does not bound this engine's real cost.
+
+Known divergences: the four Mermaid terminal labels collapse onto ELK's `TAIL` and `HEAD`
+placements, so a left/right pair stacks vertically; a container that selects a provider other
+than Layered returns `Error::JsonUnsupported`; and a measured container title reaches ELK as a
+plain node label without `nodeSize` constraints, so titled containers size differently from the
+default engine. The Mermaid spacing option set (`spacing.baseValue`, `spacing.portsSurrounding`,
+`spacing.edgeNode`, `spacing.edgeLabel`, `spacing.labelNode`, `spacing.portPort`) is not forwarded.
+
 ## Random seed authority
 
 ELK treats `randomSeed = 0` as an unseeded request. A headless layout must not turn that into ambient process randomness. `layout(&Graph)` rejects that sentinel when executing a provider that uses it, including Layered, Force and Stress. Deterministic packing providers do not require random authority for an unused option. Normal Mermaid graphs use the upstream nonzero default and continue to use `layout` directly.

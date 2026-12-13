@@ -12,6 +12,14 @@ readme = "README.md"
 keywords = ["mermaid", "elk", "layout", "diagrams"]
 categories = ["visualization"]
 
+[features]
+default = []
+# Alternate ELK engine over the `elk_layout` JSON transport. The source-backed
+# `merman-elk-layered` engine stays the default and keeps per-phase work charging.
+elk-json = ["dep:elk-layout", "dep:serde_json"]
+
 [dependencies]
+elk-layout = { version = "=0.12.2", optional = true }
 merman-elk-layered.workspace = true
+serde_json = { workspace = true, optional = true }
 thiserror.workspace = true
