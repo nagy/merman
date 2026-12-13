@@ -92,6 +92,15 @@ The reference host graph is frozen and independently admitted: updating a refere
 changes the oracle and requires the Mermaid alignment workflow. ELK follows the exact target
 workspace oracle `0.12.1`; the source-backed opposing-loop regression and public worker replay
 are recorded in [the engine delta](../crates/merman-elk-layered/MERMAID_12_3_DELTA.md#alpha2-patch-selection-elkjs-0121).
+The optional `elk-json` feature of `merman-layout-elk` adds `elk-layout` `0.12.2` and its
+`org-eclipse-elk-*` plugins from the same Java ELK `0.12.0` line. Those crates declare
+`EPL-2.0 OR GPL-3.0-or-later`; the workspace keeps the EPL-2.0 selection and no artifact profile
+enables the feature, while a GPL-3.0 or AGPL-3.0 consumer may take the GPL arm for that engine
+(GPL-3.0 section 13). The port's `org-eclipse-elk-graph-json` plugin also brings `json5` 0.4
+with its `pest` parser, `stacker`/`psm` build edges, and `object` 0.39, which is the reviewed
+closure when the feature is enabled. The feature does not alter the v0.13 feature defaults in
+[ADR-0107](adr/0107-mermaid-13-alignment-and-shoal-default.md).
+[ADR-0108](adr/0108-elk-json-alternate-engine.md) records the boundary.
 The 2026-11-06 audit observed ZenUML 4.13.0, which falls outside the selected plugin's `^3.47.9`
 contract and is not substituted without coordinated admission.
 

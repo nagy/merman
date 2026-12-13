@@ -547,6 +547,7 @@ jobs:
         run: |
           set -euo pipefail
           features=dugong-graphlib/json,merman/layout-mermaid-legacy,merman/compat-json,merman/editor-facts,xtask/render-parity
+          features+=,merman-layout-elk/elk-json
           if [[ "$RUNNER_OS" != Linux || "$CLI_CONTRACTS_SELECTED" != true ]]; then
             features+=,merman-cli/network-icons
           fi

@@ -1,5 +1,5 @@
 [graph]
-features = ["xtask/render-parity", "merman-cli/network-icons"]
+features = ["xtask/render-parity", "merman-cli/network-icons", "merman-layout-elk/elk-json"]
 
 [advisories]
 ignore = [
@@ -25,6 +25,78 @@ allow = [
   "Unlicense",
   "Zlib",
 ]
+
+[[licenses.exceptions]]
+name = "elk-layout"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-common"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-disco"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-force"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-graphviz-dot"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-graphviz-layouter"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-layered"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-libavoid"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-mrtree"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-radial"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-rectpacking"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-spore"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-topdownpacking"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-alg-vertiflex"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-conn-gmf"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-core"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-graph"
+allow = ["EPL-2.0"]
+
+[[licenses.exceptions]]
+name = "org-eclipse-elk-graph-json"
+allow = ["EPL-2.0"]
 
 [[licenses.exceptions]]
 name = "merman-elk-layered"
