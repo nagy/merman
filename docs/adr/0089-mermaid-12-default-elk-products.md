@@ -6,6 +6,10 @@ The later [explicit math decision](0097-explicit-math-capability.md) replaces th
 aggregate-based default with direct SVG/layout leaves and makes math explicit, including in
 the retained convenience aggregates. This ADR's ELK decision remains in force.
 
+The optional, non-default JSON engine in [ADR-0108](0108-elk-json-alternate-engine.md) leaves the
+v0.13 product selections in [ADR-0107](0107-mermaid-13-alignment-and-shoal-default.md) and this
+ADR's EPL-2.0 boundary unchanged.
+
 Accepted for `0.8.0-alpha.7`. Supersedes the product-default selections in ADR-0085 and
 ADR-0088. Their explicit feature aggregates, artifact-specific license boundaries, and Rustdoc
 math opt-in decision remain in force. [ADR-0091](0091-selectable-diagram-families.md) adds
