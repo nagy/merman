@@ -20,6 +20,10 @@
 //! handle flat graphs and recursive containers, including Mermaid's explicit metadata presets
 //! and cross-boundary downgrade. Remaining cross-provider boundary routes are rejected explicitly.
 //! New layout behavior must carry a pinned Mermaid or Eclipse ELK source reference.
+//!
+//! The optional `elk-json` feature adds an alternate engine over `elk_layout`. See
+//! `layout_json` for its entry points and budget caveat. The source-backed engine stays the
+//! default and the one that renderers link.
 
 use std::collections::HashMap;
 use std::num::NonZeroU64;
@@ -31,6 +35,10 @@ mod diagnostics;
 mod flat;
 mod hierarchy;
 mod input;
+#[cfg(feature = "elk-json")]
+mod json_engine;
+#[cfg(all(test, feature = "elk-json"))]
+mod json_engine_tests;
 mod model;
 mod output;
 #[cfg(test)]
@@ -40,6 +48,12 @@ mod tests;
 
 use container::ContainerMode;
 pub use diagnostics::SourcePhaseDiagnostics;
+#[cfg(feature = "elk-json")]
+pub use json_engine::{
+    MAX_HIERARCHY_DEPTH, graph_to_json, json_to_layout_result, layout_json,
+    layout_json_with_operation_seed, layout_json_with_operation_seed_and_work_control,
+    layout_json_with_work_control,
+};
 use merman_elk_layered as source_port;
 pub use model::*;
 pub use source_port::{
@@ -105,6 +119,18 @@ pub enum Error {
     SourcePipeline(#[from] merman_elk_layered::PipelineError),
     #[error(transparent)]
     Work(#[from] WorkError),
+    /// The JSON engine cannot express this graph or option set.
+    #[cfg(feature = "elk-json")]
+    #[error("ELK JSON transport cannot express the graph: {0}")]
+    JsonUnsupported(String),
+    /// `elk_layout` rejected the request or failed inside its pipeline.
+    #[cfg(feature = "elk-json")]
+    #[error("ELK JSON transport failed: {0}")]
+    JsonProvider(String),
+    /// The hierarchy nests deeper than the JSON transport accepts.
+    #[cfg(feature = "elk-json")]
+    #[error("ELK JSON transport does not accept a hierarchy deeper than {limit} containers")]
+    JsonTooDeep { limit: usize },
 }
 
 impl Error {
